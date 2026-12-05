@@ -713,8 +713,33 @@
       text-decoration: none;
     }
     .svc-proof .case-study-strip { padding: 40px 48px; }
-    .svc-proof .case-study-strip-inner { align-items: stretch; gap: 44px; }
+    .svc-proof .case-study-strip-inner { align-items: stretch; gap: 32px; }
     .svc-proof .case-study-body { gap: 0; }
+    /* Channel chip: shown only inside the video player, for a card that carries
+       data-lb-chan. Kept out of the strip on purpose, because the other two cards
+       have no channel and would look unfinished next to one that does. */
+    .svc-chan {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 14px;
+      padding: 6px 16px 6px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--blue-border);
+      background: rgba(255,255,255,0.035);
+      color: inherit; text-decoration: none;
+      transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+    }
+    .svc-chan:hover, .svc-chan:focus-visible {
+      background: rgba(255,255,255,0.07); border-color: rgba(127,184,255,0.6);
+    }
+    .svc-chan[hidden] { display: none; }
+    .svc-chan-img {
+      width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+      flex-shrink: 0; border: 1px solid var(--blue-border);
+    }
+    .svc-chan-text { display: flex; flex-direction: column; text-align: left; line-height: 1.2; }
+    .svc-chan-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-muted); }
+    .svc-chan-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .svc-chan-go { color: var(--blue-bright); font-size: 15px; margin-left: 2px; }
     .svc-proof .case-study-thumb {
       width: 100%;
       height: auto;
@@ -1140,12 +1165,21 @@
         <p class="section-label">See the output</p>
         <h2 class="section-title svc-title-tight">Cuts made with this workflow</h2>
         <p class="svc-lead">
-          Two full edits, start to finish, built with the same process your videos go&nbsp;through.
+          Three full edits, start to finish, built with the same process your videos go&nbsp;through.
         </p>
       </div>
 
       <div class="case-study-strip">
         <div class="case-study-strip-inner">
+          <a class="case-study-item case-study-item--active" data-reveal href="https://vimeo.com/1250682956" data-lb="1250682956" data-lb-title="Morocco, Day&nbsp;4" data-lb-chan="Kuya Jay Travels" data-lb-chan-url="https://www.youtube.com/@KuyaJayTravels" data-lb-chan-img="assets/case-study/jay-avatar.jpg">
+            <div class="case-study-body">
+              <span class="section-label">Real example</span>
+            </div>
+            <div class="case-study-thumb">
+              <img src="assets/case-study/cs-jay-thumb.jpg?v=2" alt="Morocco Day 4 travel vlog edit" loading="lazy" width="1280" height="720" />
+            </div>
+          </a>
+          <div class="case-study-divider"></div>
           <a class="case-study-item case-study-item--active" data-reveal href="https://vimeo.com/1221527330" data-lb="1221527330" data-lb-title="Cycling &amp;&nbsp;paddleboarding">
             <div class="case-study-body">
               <span class="section-label">Real example</span>
@@ -1243,6 +1277,11 @@
           <button class="svc-lb-close" id="svc-lb-close" aria-label="Close video">&times;</button>
         </div>
         <div class="svc-lb-frame" id="svc-lb-frame"></div>
+        <a class="svc-chan" id="svc-lb-chan" href="#" target="_blank" rel="noopener" hidden>
+          <img class="svc-chan-img" id="svc-lb-chan-img" src="" alt="" width="34" height="34" />
+          <span class="svc-chan-text"><span class="svc-chan-kicker">Edited for</span><span class="svc-chan-name" id="svc-lb-chan-name"></span></span>
+          <span class="svc-chan-go" aria-hidden="true">&nearr;</span>
+        </a>
       </div>
     </div>
   </main>
@@ -1268,8 +1307,19 @@
       var title = document.getElementById('svc-lb-title');
       if (!lb) return;
 
-      function open(id, name) {
+      var chan = document.getElementById('svc-lb-chan');
+      function open(id, name, c) {
         title.textContent = name || '';
+        if (c && c.name && c.url) {
+          chan.href = c.url;
+          document.getElementById('svc-lb-chan-name').textContent = c.name;
+          var ci = document.getElementById('svc-lb-chan-img');
+          ci.src = c.img || '';
+          ci.alt = c.name;
+          chan.hidden = false;
+        } else {
+          chan.hidden = true;
+        }
         // built on open and torn out on close, so nothing keeps loading behind a shut overlay
         var src = 'https://player.vimeo.com/video/' + id + '?autoplay=1&title=0&byline=0&portrait=0';
         frame.innerHTML = '<iframe src="' + src + '" allow="autoplay; fullscreen; picture-in-picture" ' +
@@ -1340,8 +1390,15 @@
       document.querySelectorAll('[data-lb]').forEach(function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault();
-          open(a.getAttribute('data-lb'), a.getAttribute('data-lb-title'));
+          open(a.getAttribute('data-lb'), a.getAttribute('data-lb-title'), {
+            name: a.getAttribute('data-lb-chan'),
+            url: a.getAttribute('data-lb-chan-url'),
+            img: a.getAttribute('data-lb-chan-img')
+          });
         });
+      });
+      chan.addEventListener('click', function () {
+        if (window.posthog) posthog.capture('services_channel_click', { channel: chan.href });
       });
       document.getElementById('svc-lb-close').addEventListener('click', close);
       lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
