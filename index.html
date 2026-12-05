@@ -159,6 +159,10 @@
     "Automatic a-roll / talking-to-camera detection",
     "Automatic b-roll cutaways",
     "AI Editor: edit by chatting",
+    "Text-based editing: delete a word, delete the footage",
+    "Audio mixer, color grading and caption editor",
+    "Motion graphics and transitions (beta)",
+    "YouTube thumbnail generator (beta)",
     "Burned-in captions",
     "Record a voiceover onto any b-roll montage",
     "Vertical / Shorts reframing",
@@ -239,7 +243,7 @@
       "name": "Can I add captions?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Captions are off by default \u2014 flip the toggle in the configure screen to burn them directly into the video so they show on every platform without uploading a separate file. When captions are on, an SRT sidecar also exports alongside, so you can upload it to YouTube or use it in your editor."
+        "text": "Yes. Captions are off by default \u2014 open Captions from the review screen to turn them on, pick a style, and drag them anywhere on the picture. They're burned into the video so they show on every platform, and an SRT sidecar exports alongside for YouTube or your editor."
       }
     },
     {
@@ -271,7 +275,7 @@
       "name": "Can I take the edit into Premiere, Final Cut, or Resolve?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes \u2014 the done screen's Export XML button offers Premiere Pro, Final Cut Pro, and DaVinci Resolve, each with its own import steps. A-roll and b-roll land on separate tracks, all source clips referenced. Open it, refine it, done."
+        "text": "Yes \u2014 the arrow beside Build my Slice (and the done screen) exports a timeline for Premiere Pro, Final Cut Pro, or DaVinci Resolve, each with its own import steps. A-roll and b-roll land on separate tracks, music included, all source clips referenced. Open it, refine it, done."
       }
     },
     {
@@ -279,7 +283,7 @@
       "name": "Can I re-cut after I see it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The Edit button on the results screen reopens your cut in the review screen with everything as you left it \u2014 reorder or swap clips, fix caption wording, add music, adjust color and framing, then rebuild. The AI analysis is reused, so it costs no credits and goes straight to the encode. Pacing and orientation are set when a Slice is built, so changing those means starting a new one."
+        "text": "Yes. The Edit button on the results screen reopens your cut in the review screen with everything as you left it \u2014 reorder or swap clips, trim b-roll, fix caption wording, add music, adjust color and audio, add graphics, then rebuild. The AI analysis is reused, so it costs no credits and goes straight to the encode. Pacing is chosen when a Slice starts, so changing it means starting a new one."
       }
     },
     {
@@ -295,7 +299,7 @@
       "name": "What is the credit counter in the app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each edit uses a small amount of AI processing, and the app shows that as a credit count so nothing can quietly run up a bill. A typical day's vlog costs 1\u20132 credits, and your plan refreshes every month \u2014 in practice, even people who vlog every day do not get near the limit. If you ever do, email us."
+        "text": "Each edit uses a small amount of AI processing, and the app shows that as a credit count so nothing can quietly run up a bill. A day of footage costs 1\u20133 credits depending on how many clips it has, and your plan refreshes every month \u2014 in practice, even people who vlog every day do not get near the limit. If you ever do, email us."
       }
     }
   ]
@@ -483,6 +487,18 @@
        so a new crop doesn't need a style.css cache-buster sweep; bump ?v= on recut. */
     .card-art--editor { background-image: url(assets/showcase/editor.jpg?v=1); background-position: center top; }
     .card-art--words  { background-image: url(assets/showcase/words.jpg?v=1); background-position: center top; }
+    /* Wide strips for the 0.10+ feature cards (bottom art). Bump ?v= on recut. */
+    .card-art--graphics    { background-image: url(assets/showcase/graphics-art.jpg?v=2); background-position: center top; }
+    .card-art--color       { background-image: url(assets/showcase/color-art.jpg?v=2); background-position: center top; }
+    .card-art--audio       { background-image: url(assets/showcase/audio-art.jpg?v=2); background-position: center top; }
+    .card-art--captions    { background-image: url(assets/showcase/captions-art.jpg?v=1); background-position: center top; }
+    /* Refreshed from the current app (broll / aroll / xml were from the first walkthrough). */
+    .card-art--broll { background-image: url(assets/showcase/broll-2.jpg?v=1); }
+    .card-art--aroll { background-image: url(assets/showcase/aroll-2.jpg?v=1); }
+    @media (max-width: 960px) {
+      .card-art--broll { background-image: url(assets/showcase/broll-tall-2.jpg?v=1); }
+      .card-art--aroll { background-image: url(assets/showcase/aroll-tall-2.jpg?v=1); }
+    }
     /* Its title is longer than the art column allows on one line; break it clear of the picture. */
     .showcase-card--words .showcase-title { max-width: 58%; }
     /* Feature loops: a long hover or a click dissolves the card into a few seconds of
@@ -1124,7 +1140,7 @@
         <div class="showcase-col">
           <div class="showcase-card showcase-card--art-col">
             <div class="card-art card-art--broll" role="img" aria-label="Slice of Life review screen — a b-roll montage of four cutaways"></div>
-            <video class="card-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="assets/showcase/loops/broll.mp4?v=1"></video>
+            <video class="card-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="assets/showcase/loops/broll.mp4?v=2"></video>
             <span class="card-loop-hint" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 1.2v9.6c0 .6.7 1 1.2.7l7.7-4.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>
             <div class="showcase-tag">Smart b-roll</div>
             <h3 class="showcase-title">B-roll cut in automatically</h3>
@@ -1132,7 +1148,7 @@
           </div>
           <div class="showcase-card showcase-card--art-col">
             <div class="card-art card-art--aroll" role="img" aria-label="Slice of Life review screen — a narration section with its transcript and talking-head clip"></div>
-            <video class="card-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="assets/showcase/loops/aroll.mp4?v=1"></video>
+            <video class="card-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="assets/showcase/loops/aroll.mp4?v=2"></video>
             <span class="card-loop-hint" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 1.2v9.6c0 .6.7 1 1.2.7l7.7-4.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>
             <div class="showcase-tag">A-roll detection</div>
             <h3 class="showcase-title">Your best takes, found automatically</h3>
@@ -1141,40 +1157,8 @@
         </div>
       </div>
 
-      <!-- Row 2: Customization (small) + XML export (large).
-           Today's Prompt was removed here; XML export is the payoff of the section,
-           so it takes the large slot and shows a wide crop of the real timeline. -->
-      <div class="showcase-row">
-        <div class="showcase-card showcase-card--art-col showcase-card--custom">
-          <div class="card-art card-art--custom" role="img" aria-label="Slice of Life configure screen — orientation, pacing and caption controls"></div>
-            <video class="card-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="assets/showcase/loops/custom.mp4?v=1"></video>
-            <span class="card-loop-hint" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 1.2v9.6c0 .6.7 1 1.2.7l7.7-4.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>
-          <div class="showcase-tag">Customization</div>
-          <h3 class="showcase-title">Your call. Your pace.</h3>
-          <ul class="showcase-list">
-            <li>Tight, Balanced or Relaxed</li>
-            <li>Reorder or drop any clip</li>
-            <li>Fix captions before export</li>
-            <li>Speed up your b-roll</li>
-            <li>Add music, grade your color</li>
-            <li>Bring your own LUT</li>
-            <li>Clean up your audio</li>
-          </ul>
-        </div>
-
-        <div class="showcase-card showcase-card--large showcase-card--art-bottom">
-          <div class="card-art card-art--bottom card-art--xml" role="img" aria-label="The exported timeline open in Premiere Pro — a-roll and b-roll on separate tracks"></div>
-            <video class="card-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="assets/showcase/loops/xml.mp4?v=1"></video>
-            <span class="card-loop-hint" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 1.2v9.6c0 .6.7 1 1.2.7l7.7-4.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>
-          <div class="showcase-tag">XML export</div>
-          <h3 class="showcase-title">Take it to your editor</h3>
-          <p class="showcase-desc">Every vlog exports a timeline for Premiere Pro, Final Cut Pro, or DaVinci Resolve — <span class="nowrap">a-roll</span> and <span class="nowrap">b-roll</span> on separate tracks, all source clips referenced. Open it, refine it, done.</p>
-        </div>
-      </div>
-
-      <!-- Row 3: the two review-screen features from 0.6.0 / 0.7.0. Editing by
-           chatting takes the large slot; text-based editing leads the small card,
-           with the live preview as what it sits under. -->
+      <!-- Row 2: the two review-screen features from 0.6.0 / 0.7.0. Editing by
+           chatting takes the large slot; text-based editing is the small card. -->
       <div class="showcase-row">
         <div class="showcase-card showcase-card--large showcase-card--art-col">
           <div class="card-art card-art--editor" role="img" aria-label="The Editor tab in Slice of Life's chat: suggested cuts with the time each saves, ticked and ready to apply"></div>
@@ -1195,91 +1179,49 @@
         </div>
       </div>
 
-    </div>
-  </section>
-
-  <!-- ── What makes this different ────────────────────────────────────────── -->
-  <section class="section diff-section" id="different">
-    <div class="section-inner">
-      <p class="section-label">What makes this different</p>
-      <h2 class="section-title">The other option is<br>hiring someone.</h2>
-
-      <div class="diff-table">
-        <div class="diff-table-row diff-table-head">
-          <div class="diff-table-them">A freelancer per video</div>
-          <div class="diff-table-us">Slice of Life</div>
+      <!-- Rows 3-5: the 0.10 - 0.11.2 features. Wide strips of the real app at the foot of
+           each card (art cut by Marketing/Feature loops/build_1_0.py); hover plays a loop. -->
+      <div class="showcase-row">
+        <div class="showcase-card showcase-card--art-bottom showcase-card--large">
+          <div class="card-art card-art--bottom card-art--graphics" role="img" aria-label="Slice of Life Graphics page: a full-screen title card in a custom look, with its text fields beside it"></div>
+            <video class="card-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="assets/showcase/loops/graphics.mp4?v=2"></video>
+            <span class="card-loop-hint" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 1.2v9.6c0 .6.7 1 1.2.7l7.7-4.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>
+          <div class="showcase-tag">Graphics (beta)</div>
+          <h3 class="showcase-title">Titles and cards in your own style</h3>
+          <p class="showcase-desc">Describe a look in a sentence and get a matching set: a title, chapter cards, lower thirds and an end card. Drag any of them onto your video.</p>
         </div>
 
-        <div class="diff-table-row">
-          <div class="diff-table-them"><span class="diff-x">✕</span> $250–600 every video. The bill scales with how often you post</div>
-          <div class="diff-table-us"><span class="diff-check">✓</span> <strong>$99 a month, not per video</strong> — less than a quarter of one video, whether you post once or every week</div>
-        </div>
-
-        <div class="diff-table-row">
-          <div class="diff-table-them"><span class="diff-x">✕</span> Days, behind whoever else is in their queue</div>
-          <div class="diff-table-us"><span class="diff-check">✓</span> <strong>Back in minutes</strong> — film today, post today</div>
-        </div>
-
-        <div class="diff-table-row">
-          <div class="diff-table-them"><span class="diff-x">✕</span> Brief it, wait, then pay for a revision round. Likely a different editor next time</div>
-          <div class="diff-table-us"><span class="diff-check">✓</span> <strong>You approve every cut</strong> — change anything yourself, before it renders</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── iPhone Companion ─────────────────────────────────────────────────── -->
-  <section class="section companion-section" id="companion">
-    <div class="section-inner">
-      <div class="companion-label-row">
-        <p class="section-label" style="margin-bottom:0;">iPhone Companion</p>
-        <span class="companion-soon">Free on iPhone</span>
-      </div>
-      <h2 class="section-title" style="text-align:center;">Shoot anywhere. Edit anywhere.</h2>
-      <p class="companion-sub">A free companion app lets you send footage from your phone straight to your Mac — so Slice of Life can start editing before you've even sat down at your desk.</p>
-
-      <div class="companion-stage">
-        <div class="companion-device companion-device--phone">
-          <video class="hb-streaks" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-                 data-src="assets/bg/streaks" data-poster="assets/bg/streaks-still.webp"></video>
-          <img src="assets/companion/iphone-companion.png" alt="Slice of Life Companion app on iPhone, showing footage ready to send" loading="lazy">
-        </div>
-
-        <div class="companion-track" aria-hidden="true">
-          <div class="companion-track-line"></div>
-          <div class="companion-track-glow"></div>
-          <div class="companion-track-pulse"></div>
-        </div>
-
-        <div class="companion-device companion-device--mac">
-          <img src="assets/companion/mac-review.png" alt="Slice of Life on a Mac Studio Display, reviewing the edited Slice" loading="lazy">
+        <div class="showcase-card showcase-card--art-bottom">
+          <div class="card-art card-art--bottom card-art--color" role="img" aria-label="Slice of Life Color page: white balance and tone sliders beside the preview"></div>
+            <video class="card-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="assets/showcase/loops/color.mp4?v=2"></video>
+            <span class="card-loop-hint" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 1.2v9.6c0 .6.7 1 1.2.7l7.7-4.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>
+          <div class="showcase-tag">Color</div>
+          <h3 class="showcase-title">Grade it your way</h3>
+          <p class="showcase-desc">One-click looks, your own LUT, and basic correction for a clip, a section or the whole vlog.</p>
         </div>
       </div>
 
-      <div class="companion-steps">
-        <div class="companion-step">
-          <span class="companion-step-num">1</span>
-          <h3>Pick your footage</h3>
-          <p>Choose clips from Photos or Files. Any camera works — GoPro, DSLR, point-and-shoot — once it's on your phone.</p>
+      <div class="showcase-row">
+        <div class="showcase-card showcase-card--art-bottom">
+          <div class="card-art card-art--bottom card-art--audio" role="img" aria-label="Slice of Life Audio page: the track timeline with talking, b-roll, music and voiceover"></div>
+            <video class="card-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="assets/showcase/loops/audio.mp4?v=2"></video>
+            <span class="card-loop-hint" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 1.2v9.6c0 .6.7 1 1.2.7l7.7-4.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>
+          <div class="showcase-tag">Audio</div>
+          <h3 class="showcase-title">A mixer for your vlog</h3>
+          <p class="showcase-desc">Set the level of your voice, b-roll, music and voiceover. Place songs on a timeline, cut wind and shape the sound with EQ.</p>
         </div>
-        <div class="companion-step">
-          <span class="companion-step-num">2</span>
-          <h3>Send it to your Mac</h3>
-          <p>Pick the iCloud Drive folder your Mac is watching. It's remembered after the first time — sending is a single tap.</p>
-        </div>
-        <div class="companion-step">
-          <span class="companion-step-num">3</span>
-          <h3>It's already working</h3>
-          <p>The moment clips land, your Mac starts analyzing in the background. Review the cut, or let Slice build it automatically.</p>
+
+        <div class="showcase-card showcase-card--art-bottom showcase-card--large">
+          <div class="card-art card-art--bottom card-art--captions" role="img" aria-label="Slice of Life Captions page: font choices under a preview with a burned-in caption"></div>
+            <video class="card-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="assets/showcase/loops/captions.mp4?v=1"></video>
+            <span class="card-loop-hint" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 1.2v9.6c0 .6.7 1 1.2.7l7.7-4.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="currentColor"/></svg></span>
+          <div class="showcase-tag">Captions</div>
+          <h3 class="showcase-title">Captions that look the part</h3>
+          <p class="showcase-desc">Pick a style, drag them anywhere, and fix the words and timing of any caption.</p>
         </div>
       </div>
 
-      <div class="companion-cta">
-        <a href="https://apps.apple.com/us/app/slice-of-life-companion/id6796167613"
-           class="btn-primary companion-appstore-btn"
-           target="_blank" rel="noopener">Download on the App Store</a>
-        <p class="companion-cta-note">Free · Requires Slice of Life for Mac</p>
-      </div>
+      
     </div>
   </section>
 
@@ -1297,7 +1239,7 @@
     <div class="section-inner">
       <p class="section-label" style="text-align:center;">Pricing</p>
       <h2 class="section-title" style="text-align:center;">One plan. Everything in it.</h2>
-      <p class="pricing-sub">No tiers to compare and nothing held back. Try the whole app free for seven days.</p>
+      <p class="pricing-sub">No tiers to compare and nothing held back. Try the whole app free for seven days. At $99 a month it costs less than a quarter of one freelancer-edited video.</p>
 
       <div class="pricing-cards">
         <div class="pricing-card pricing-card--featured" style="max-width:460px;">
@@ -1309,12 +1251,14 @@
           <ul class="pricing-features">
             <li>Finds your talking-to-camera moments and builds the cut around them</li>
             <li>Cuts in your b-roll from the same part of the day</li>
+            <li>Cut words from a transcript: delete a word, delete the footage</li>
             <li>Edit by chatting: tell the AI Editor what to change</li>
-            <li>Captions in eight fonts, or upload your own</li>
-            <li>Color grading, custom LUTs, Dynamic Framing, Voice Enhancement</li>
+            <li>Audio, color and captions, each on its own page: mix levels and music, grade with looks or your own LUT, style captions</li>
+            <li>Graphics (beta): describe a look and get matching titles, chapter cards and lower thirds, plus a library of transitions</li>
+            <li>YouTube thumbnails from your own footage (beta)</li>
             <li>Vertical Shorts, cut from the moments that stand alone</li>
             <li>YouTube kit — titles, description, and real chapter timestamps</li>
-            <li>Export in up to 4K, or send the timeline to Premiere Pro, Final Cut Pro, or DaVinci Resolve</li>
+            <li>Export in up to 4K, or send the timeline and music to Premiere Pro, Final Cut Pro, or DaVinci Resolve</li>
             <li>Edits on your Mac — your video files are never uploaded</li>
           </ul>
           <a href="https://sliceoflife.lemonsqueezy.com/checkout/buy/cc7ad69b-5586-4642-bc15-ba65c8564869" class="btn-primary pricing-cta">Start free trial</a>
@@ -1376,7 +1320,7 @@
 
         <div class="faq-group">
           <div class="faq-group-label">The output</div>
-          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Can I add captions?</span><svg class="faq-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a">Yes. Captions are off by default — flip the toggle in the configure screen to burn them directly into the video so they show on every platform without uploading a separate file. When captions are on, an SRT sidecar also exports alongside, so you can upload it to YouTube or use it in your editor.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Can I add captions?</span><svg class="faq-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a">Yes. Captions are off by default — open Captions from the review screen to turn them on, pick a style, and drag them anywhere on the picture. They're burned into the video so they show on every platform, and an SRT sidecar exports alongside for YouTube or your editor.</div></div>
           <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Why did some of my clips get cut out?</span><svg class="faq-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a">The app scores every clip for quality — brightness, sharpness, and clarity of speech. Clips that are too dark, blurry, or very short get filtered automatically. Before it builds, the review screen lets you add any clip back, reorder, drop, or rotate clips — and re-render the same footage later and your changes are remembered.</div></div>
           <div class="faq-group-label" style="margin-top:24px;">Technical</div>
           <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Does my footage leave my computer?</span><svg class="faq-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a">Your video files never leave your Mac. Transcription and video assembly run entirely on your device. A small number of image frames (not your full video) are sent to Anthropic's AI for clip analysis and b-roll matching — the same way a photo editing app might send a thumbnail for analysis. Frames are not stored or used for training.</div></div>
@@ -1385,11 +1329,11 @@
 
         <div class="faq-group">
           <div class="faq-group-label">Editing &amp; export</div>
-          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Can I take the edit into Premiere, Final Cut, or Resolve?</span><svg class="faq-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a">Yes — the done screen's Export XML button offers Premiere Pro, Final Cut Pro, and DaVinci Resolve, each with its own import steps. A-roll and b-roll land on separate tracks, all source clips referenced. Open it, refine it, done.</div></div>
-          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Can I re-cut after I see it?</span><svg class="faq-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a">Yes. The Edit button on the results screen reopens your cut in the review screen with everything as you left it — reorder or swap clips, fix caption wording, add music, adjust color and framing, then rebuild. The AI analysis is reused, so it costs no credits and goes straight to the encode. Pacing and orientation are set when a Slice is built, so changing those means starting a new one.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Can I take the edit into Premiere, Final Cut, or Resolve?</span><svg class="faq-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a">Yes — the arrow beside Build my Slice (and the done screen) exports a timeline for Premiere Pro, Final Cut Pro, or DaVinci Resolve, each with its own import steps. A-roll and b-roll land on separate tracks, music included, all source clips referenced. Open it, refine it, done.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>Can I re-cut after I see it?</span><svg class="faq-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a">Yes. The Edit button on the results screen reopens your cut in the review screen with everything as you left it — reorder or swap clips, trim b-roll, fix caption wording, add music, adjust color and audio, add graphics, then rebuild. The AI analysis is reused, so it costs no credits and goes straight to the encode. Pacing is chosen when a Slice starts, so changing it means starting a new one.</div></div>
           <div class="faq-group-label" style="margin-top:24px;">Cost &amp; credits</div>
           <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>How much does it cost?</span><svg class="faq-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a">$99 a month, with a 7-day free trial. There is one plan and every feature is in it — no tiers, nothing held back. A card is required to start the trial; cancel before day 7 and you're not charged. Annual billing is available at checkout for $990 a year, which is two months free.</div></div>
-          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>What's the credit counter in the app?</span><svg class="faq-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a">Each edit uses a small amount of AI processing, and the app shows that as a credit count so nothing can quietly run up a bill. A typical day's vlog costs 1–2 credits, and your plan refreshes every month — in practice, even people who vlog every day don't get near the limit. If you ever do, email us.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>What's the credit counter in the app?</span><svg class="faq-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faq-a">Each edit uses a small amount of AI processing, and the app shows that as a credit count so nothing can quietly run up a bill. A day of footage costs 1–3 credits depending on how many clips it has, and your plan refreshes every month — in practice, even people who vlog every day don't get near the limit. If you ever do, email us.</div></div>
         </div>
 
       </div>
