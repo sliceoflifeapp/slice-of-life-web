@@ -548,9 +548,10 @@
     .cs-chan-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-muted); }
     .cs-chan-name { font-size: 14px; font-weight: 700; color: #fff; }
     .cs-chan-go { color: var(--blue-bright); font-size: 15px; margin-left: 2px; }
-    .cs-modal-stills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .cs-modal-stats--3, .cs-modal-stats.cs-modal-stats--3 { grid-template-columns: repeat(3, 1fr); }
+    .cs-modal-stills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .cs-modal-stills img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,0.08); }
-    @media (max-width: 600px) { .cs-modal-stills { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .cs-modal-stills { grid-template-columns: repeat(2, 1fr); } .cs-modal-stats.cs-modal-stats--3 { grid-template-columns: repeat(3, 1fr); } }
   </style>
 </head>
 <body>
@@ -841,6 +842,20 @@
   <!-- ── Case study teaser ─────────────────────────────────────────────────── -->
   <div class="case-study-strip" id="case-studies">
     <div class="case-study-strip-inner">
+      <div class="case-study-item case-study-item--active" id="case-study-open-3" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="case-study-thumb">
+          <img src="assets/case-study/cs-jay-thumb.jpg?v=2" alt="Morocco Day 4 travel vlog case study" loading="lazy" />
+          <span class="case-study-play" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M9 7.5v9l7-4.5z" fill="#fff"/></svg>
+          </span>
+        </div>
+        <div class="case-study-body">
+          <p class="case-study-title">Morocco, Day 4</p>
+          <span class="case-study-name">91 clips · 84 min of footage</span>
+          <span class="case-study-cta">View case study <span aria-hidden="true">→</span></span>
+        </div>
+      </div>
+      <div class="case-study-divider"></div>
       <div class="case-study-item case-study-item--active" id="case-study-open" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="case-study-thumb">
           <img src="assets/case-study/cs-vimeo-thumb.jpg" alt="Cycling and paddleboarding case study" loading="lazy" />
@@ -865,20 +880,6 @@
         <div class="case-study-body">
           <p class="case-study-title">Alaskan Plane Ride</p>
           <span class="case-study-name">30 clips · iPhone</span>
-          <span class="case-study-cta">View case study <span aria-hidden="true">→</span></span>
-        </div>
-      </div>
-      <div class="case-study-divider"></div>
-      <div class="case-study-item case-study-item--active" id="case-study-open-3" role="button" tabindex="0" aria-haspopup="dialog">
-        <div class="case-study-thumb">
-          <img src="assets/case-study/cs-jay-thumb.jpg?v=2" alt="Morocco Day 4 travel vlog case study" loading="lazy" />
-          <span class="case-study-play" aria-hidden="true">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 7.5v9l7-4.5z" fill="#fff"/></svg>
-          </span>
-        </div>
-        <div class="case-study-body">
-          <p class="case-study-title">Morocco, Day 4</p>
-          <span class="case-study-name">91 clips · 4 activities</span>
           <span class="case-study-cta">View case study <span aria-hidden="true">→</span></span>
         </div>
       </div>
@@ -1035,20 +1036,21 @@
         <span class="cs-chan-go" aria-hidden="true">&nearr;</span>
       </a>
 
-      <div class="cs-modal-stats">
+      <div class="cs-modal-stats cs-modal-stats--3">
         <div class="cs-stat"><span class="cs-stat-num">91</span><span class="cs-stat-label">clips</span></div>
         <div class="cs-stat"><span class="cs-stat-num">84 min</span><span class="cs-stat-label">raw footage</span></div>
-        <div class="cs-stat"><span class="cs-stat-num">7:56</span><span class="cs-stat-label">finished vlog</span></div>
-        <div class="cs-stat"><span class="cs-stat-num">4</span><span class="cs-stat-label">activities</span></div>
+        <div class="cs-stat"><span class="cs-stat-num">7:56</span><span class="cs-stat-label">runtime</span></div>
       </div>
 
       <h3 id="cs-modal-title-3" class="cs-modal-title">Morocco, Day 4</h3>
       <p class="cs-modal-desc">A full day in Marrakesh for travel creator Kuya Jay: a sunrise balloon ride, quad biking in the desert, paragliding, and a sunset to finish. Ninety-one clips went in, and this is the vlog that came out, edited with Slice of Life.</p>
 
-      <p class="cs-modal-bts-label">Four activities, one day</p>
+      <p class="cs-modal-bts-label">From the day</p>
       <div class="cs-modal-stills">
         <img src="assets/case-study/cs-jay-balloon.jpg" alt="Hot air balloons at sunrise over Marrakesh" loading="lazy" />
+        <img src="assets/case-study/cs-jay-palms.jpg" alt="Kuya Jay talking to camera among palm trees" loading="lazy" />
         <img src="assets/case-study/cs-jay-quad.jpg" alt="Quad Biking title card, Desert of Morocco" loading="lazy" />
+        <img src="assets/case-study/cs-jay-lunch.jpg" alt="Lunch in a thatched hut" loading="lazy" />
         <img src="assets/case-study/cs-jay-paraglide.jpg" alt="Paragliders over the Atlas foothills" loading="lazy" />
         <img src="assets/case-study/cs-jay-sunset.jpg" alt="Sunset title card over Marrakesh" loading="lazy" />
       </div>
